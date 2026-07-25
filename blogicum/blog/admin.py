@@ -1,5 +1,6 @@
 from django.contrib import admin
-from .models import Location, Category, Post
+
+from .models import Category, Location, Post
 
 
 @admin.register(Location)
@@ -29,5 +30,4 @@ class PostAdmin(admin.ModelAdmin):
     )
     list_filter = ("is_published", "category", "location")
     search_fields = ("title", "text")
-    filter_horizontal = ()
     list_select_related = ("author", "category", "location")

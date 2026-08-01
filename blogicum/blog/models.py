@@ -1,12 +1,12 @@
 from django.contrib.auth import get_user_model
 from django.db import models
 
-from .constants import MAX_FIELD_LENGTH, MAX_STRING_LENGTH
+from .constants import MAX_CHAR_FIELD_LENGTH, MAX_STRING_LENGTH
 
 User = get_user_model()
 
 
-class PublishedCreatedModel(models.Model):
+class IsPublishedCreatedAtAbstract(models.Model):
     is_published = models.BooleanField(
         default=True,
         verbose_name="Опубликовано",
@@ -22,13 +22,13 @@ class PublishedCreatedModel(models.Model):
         ordering = ("-created_at",)
 
 
-class Location(PublishedCreatedModel):
+class Location(IsPublishedCreatedAtAbstract):
     name = models.CharField(
-        max_length=MAX_FIELD_LENGTH,
+        max_length=MAX_CHAR_FIELD_LENGTH,
         verbose_name="Название места",
     )
 
-    class Meta(PublishedCreatedModel.Meta):
+    class Meta(IsPublishedCreatedAtAbstract.Meta):
         verbose_name = "местоположение"
         verbose_name_plural = "Местоположения"
 
@@ -36,9 +36,9 @@ class Location(PublishedCreatedModel):
         return self.name[:MAX_STRING_LENGTH]
 
 
-class Category(PublishedCreatedModel):
+class Category(IsPublishedCreatedAtAbstract):
     title = models.CharField(
-        max_length=MAX_FIELD_LENGTH,
+        max_length=MAX_CHAR_FIELD_LENGTH,
         verbose_name="Заголовок",
     )
     description = models.TextField(
@@ -51,7 +51,7 @@ class Category(PublishedCreatedModel):
         "разрешены символы латиницы, цифры, дефис и подчёркивание.",
     )
 
-    class Meta(PublishedCreatedModel.Meta):
+    class Meta(IsPublishedCreatedAtAbstract.Meta):
         verbose_name = "категория"
         verbose_name_plural = "Категории"
 
@@ -59,9 +59,9 @@ class Category(PublishedCreatedModel):
         return self.title[:MAX_STRING_LENGTH]
 
 
-class Post(PublishedCreatedModel):
+class Post(IsPublishedCreatedAtAbstract):
     title = models.CharField(
-        max_length=MAX_FIELD_LENGTH,
+        max_length=MAX_CHAR_FIELD_LENGTH,
         verbose_name="Заголовок",
     )
     text = models.TextField(
@@ -91,7 +91,7 @@ class Post(PublishedCreatedModel):
         verbose_name="Категория",
     )
 
-    class Meta(PublishedCreatedModel.Meta):
+    class Meta(IsPublishedCreatedAtAbstract.Meta):
         verbose_name = "публикация"
         verbose_name_plural = "Публикации"
         default_related_name = "posts"
